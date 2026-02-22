@@ -1,0 +1,23 @@
+{
+	"name": "regicide",
+	"version": "1.0.0",
+	"description": "Regicide game implemented with alien-signals + TypeScript + Vite",
+	"private": true,
+	"dependencies": {
+		"alien-signals": "^3.1.2",
+		"i18next": "^25.8.13"
+	},
+	"devDependencies": {
+		"typescript": "^6.0.0-dev.20260221",
+		"vite": "^8.0.0-beta.15"
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"server": "node server/ws-server.js"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC"
+}

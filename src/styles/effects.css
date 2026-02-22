@@ -1,0 +1,308 @@
+.fx-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+}
+
+.fx-pulse,
+.fx-hit,
+.fx-joker,
+.fx-drop,
+.fx-finish {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.fx-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.fx-finish {
+  display: grid;
+  place-items: center;
+}
+
+.fx-finish span {
+  font-size: clamp(1.4rem, 2.8vw, 2.6rem);
+  letter-spacing: 0.2em;
+  color: #ffe8c3;
+  text-shadow:
+    0 0 18px #ffc062,
+    0 0 36px #ff6f3a;
+  opacity: 0;
+  transform: scale(0.7) translateY(12px);
+}
+
+.fx-pulse {
+  background:
+    radial-gradient(circle, #6bb8ff88 0%, #6bb8ff30 30%, transparent 68%),
+    repeating-linear-gradient(0deg, #ffffff0c, #ffffff0c 2px, transparent 2px, transparent 5px);
+}
+
+.fx-hit {
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 97, 78, var(--hit-intensity, 0.5)) 0%,
+      #ff61462e 24%,
+      transparent 58%
+    ),
+    linear-gradient(90deg, transparent, #ffd59a33, transparent);
+}
+
+.fx-joker {
+  background:
+    radial-gradient(circle, #ffe7aabf 0%, #ffe7aa1f 24%, transparent 60%),
+    conic-gradient(#8f60ff99, #ffc87391, #7f5dfa92, #ffc8738f, #8f60ff99);
+}
+
+.fx-drop {
+  background:
+    radial-gradient(
+      circle at var(--drop-x, 50%) var(--drop-y, 50%),
+      #ffd88ec4 0%,
+      #ffcf6d66 16%,
+      transparent 45%
+    );
+}
+
+.play-burst .fx-pulse {
+  animation: burst-play 560ms cubic-bezier(0.2, 0.82, 0.2, 1) forwards;
+}
+
+.hit-burst .fx-hit {
+  animation: burst-hit 680ms cubic-bezier(0.15, 0.86, 0.25, 1) forwards;
+}
+
+.hit-burst {
+  animation: screen-shake 320ms ease-in-out;
+}
+
+.drop-burst .fx-drop {
+  animation: burst-drop 420ms cubic-bezier(0.16, 0.88, 0.24, 1) forwards;
+}
+
+.joker-burst .fx-joker {
+  animation: burst-joker 900ms cubic-bezier(0.12, 0.88, 0.2, 1) forwards;
+}
+
+.finish-burst .fx-finish::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #ffcb6d92 0%, #ffcb6d17 32%, transparent 62%),
+    radial-gradient(circle, #ff604f70 0%, transparent 72%);
+  animation: burst-finish 900ms cubic-bezier(0.18, 0.9, 0.24, 1) forwards;
+}
+
+.finish-burst .fx-finish span {
+  animation: finish-text 1120ms cubic-bezier(0.12, 0.9, 0.16, 1) forwards;
+}
+
+.fx-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  opacity: 0;
+  animation: burst-particle 840ms cubic-bezier(0.16, 0.88, 0.24, 1) forwards;
+  animation-delay: var(--delay);
+}
+
+.fx-particles.active .fx-particle {
+  opacity: 1;
+}
+
+.fx-particle.type-gold {
+  background: radial-gradient(circle, hsl(var(--hue), 100%, 70%), hsl(var(--hue), 100%, 45%));
+  box-shadow: 0 0 12px hsla(var(--hue), 100%, 58%, 0.9);
+}
+
+.fx-particle.type-crimson {
+  background: radial-gradient(circle, hsl(var(--hue), 100%, 66%), hsl(var(--hue), 100%, 48%));
+  box-shadow: 0 0 10px hsla(var(--hue), 100%, 60%, 0.88);
+}
+
+.fx-particle.type-arcane {
+  background: radial-gradient(circle, hsl(var(--hue), 100%, 74%), hsl(var(--hue), 100%, 56%));
+  box-shadow: 0 0 14px hsla(var(--hue), 100%, 68%, 0.92);
+}
+
+.fx-particle.type-victory {
+  background: radial-gradient(circle, hsl(var(--hue), 100%, 78%), hsl(var(--hue), 100%, 60%));
+  box-shadow: 0 0 16px hsla(var(--hue), 100%, 72%, 0.96);
+}
+
+.rg-card.play-flash::after {
+  content: "";
+  position: absolute;
+  inset: -16%;
+  border-radius: inherit;
+  background: radial-gradient(circle, #fff2c8de, #ffce60b8 28%, #ffce6000 70%);
+  pointer-events: none;
+  z-index: 7;
+  animation: card-play-flash 420ms cubic-bezier(0.16, 0.9, 0.22, 1) forwards;
+}
+
+@keyframes burst-play {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes burst-hit {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  48% {
+    opacity: 0.88;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes burst-joker {
+  0% {
+    opacity: 0;
+    transform: scale(0.64) rotate(0deg);
+    filter: hue-rotate(0deg) saturate(1);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.08) rotate(16deg);
+  }
+  62% {
+    opacity: 0.9;
+    transform: scale(1.28) rotate(-10deg);
+    filter: hue-rotate(26deg) saturate(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.56) rotate(26deg);
+    filter: hue-rotate(0deg) saturate(1);
+  }
+}
+
+@keyframes burst-finish {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.44);
+  }
+}
+
+@keyframes finish-text {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(12px);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.04) translateY(0);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15) translateY(-12px);
+  }
+}
+
+@keyframes burst-particle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.2);
+  }
+  14% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(0.85);
+  }
+}
+
+@keyframes screen-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(calc(var(--shake-distance, 6px) * -1), 2px);
+  }
+  40% {
+    transform: translate(calc(var(--shake-distance, 6px) + 1px), -2px);
+  }
+  60% {
+    transform: translate(calc(var(--shake-distance, 6px) * -0.7), -3px);
+  }
+  80% {
+    transform: translate(calc(var(--shake-distance, 6px) * 0.8), 2px);
+  }
+}
+
+@keyframes card-play-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes burst-drop {
+  0% {
+    opacity: 0;
+    transform: scale(calc(var(--drop-scale, 1) * 0.65));
+  }
+  26% {
+    opacity: 1;
+    transform: scale(calc(var(--drop-scale, 1) * 1.06));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(calc(var(--drop-scale, 1) * 1.36));
+  }
+}
